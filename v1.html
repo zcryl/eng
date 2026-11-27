@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IT Terms: схема тем, тренажёр к зачёту</title>
+<meta name="description" content="Тренажёр к зачёту по английским IT-терминам: девять тем как линии метро, карточки, тесты и пробный зачёт.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap">
+<style>
+:root{
+  --ground:#F6F6F3;--surface:#FFFFFF;--ink:#16181D;--ink-2:#3A3D45;--muted:#5A5D66;--rule:#E2E2DD;--rule-2:#C9C9C3;--field:#85878F;--off:#C4C4BE;
+  --on-ink:#FFFFFF;--on-ink-muted:#B9BBC2;
+  --ok:#1E7B34;--ok-wash:#E6F3E8;--bad:#16181D;--bad-wash:#ECECE8;
+  --l1:#D9261C;--l2:#4BAF4F;--l3:#0072BA;--l4:#1EBCEF;--l5:#915133;--l6:#F07E24;--l7:#943E90;--l8:#FFCD1C;--l9:#ADACAC;
+  --font:"Onest",ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  --t-xs:.8125rem;--t-sm:.875rem;--t-md:1rem;--t-lg:1.25rem;--t-xl:1.75rem;--t-2xl:2.5rem;--t-3xl:4rem;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;
+  --ease:cubic-bezier(.16,1,.3,1);--fast:120ms;--med:220ms;
+  --control:44px;--wrap:1280px;--gut:48px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{scrollbar-color:var(--rule-2) var(--ground)}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--font);font-size:var(--t-md);line-height:1.5;caret-color:var(--ink);accent-color:var(--ink);-webkit-font-smoothing:antialiased}
+::selection{background:var(--l8);color:var(--ink)}
+::placeholder{color:var(--muted);opacity:1}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{text-wrap:balance}
+button,input,textarea{font:inherit;color:inherit}
+.in{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gut)}
+
+/* header band */
+.top{background:var(--ink);color:var(--on-ink)}
+.top .in{display:flex;align-items:center;justify-content:space-between;gap:var(--s4) var(--s6);flex-wrap:wrap;min-height:64px;padding-block:var(--s3)}
+.brand{display:flex;align-items:baseline;gap:var(--s4);flex-wrap:wrap;min-width:0}
+.wm{font-size:var(--t-lg);font-weight:800;letter-spacing:-.01em}
+.top__sub{font-size:var(--t-sm);color:var(--on-ink-muted)}
+.top__total{font-size:var(--t-md);font-variant-numeric:tabular-nums;white-space:nowrap}
+.top__total b{font-size:var(--t-lg);font-weight:800}
+
+/* the map: one line per topic, one station per term */
+.map{background:var(--surface);border-bottom:1px solid var(--rule)}
+.map{padding-block:var(--s4) var(--s3)}
+.map__head{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);margin-bottom:var(--s2)}
+.map__head h2{font-size:var(--t-sm);font-weight:700}
+.lines{display:grid;gap:0}
+.line{--c:var(--l1);--ci:var(--on-ink);display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr) 4.5rem;grid-template-areas:"tog track ct";align-items:center;gap:var(--s4);padding:2px var(--s2);margin-inline:calc(var(--s2) * -1)}
+.line.now{background:var(--ground)}
+.line.now .line__name{font-weight:700}
+.lines.has-now .line:not(.now):not(.off) .track{opacity:.4}
+.lines.has-now .line:not(.now) .line__name{color:var(--muted)}
+.line.off{--c:var(--off);--ci:var(--muted)}
+.line.off .badge{background:transparent;color:var(--muted);box-shadow:inset 0 0 0 2px var(--rule-2)}
+.line.off .track::before{height:0;margin-top:-1px;background:none;border-top:2px dashed var(--rule-2)}
+.line.off .st,.line.off .st.l,.line.off .st.m,.line.off .st.h{background:var(--surface);border-color:var(--rule-2);border-width:2px;box-shadow:none}
+.line__tog{grid-area:tog;display:flex;align-items:center;gap:var(--s3);min-height:32px;min-width:0;padding:0;background:none;border:0;text-align:left;cursor:pointer;font-size:var(--t-sm);font-weight:500}
+.line__tog:hover .line__name{text-decoration:underline;text-underline-offset:.2em}
+.line__tog:active .badge{transform:scale(.94)}
+.line.off .line__name{color:var(--muted)}
+.line__name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.badge{flex-shrink:0;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--c);color:var(--ci);font-size:var(--t-sm);font-weight:800;font-variant-numeric:tabular-nums;line-height:1;transition:background-color var(--med) var(--ease),transform var(--fast) var(--ease)}
+.track{grid-area:track;position:relative;display:flex;justify-content:space-between;align-items:center;height:22px;width:calc(var(--n) / 23 * 100%);min-width:0}
+.track::before{content:"";position:absolute;left:6px;right:6px;top:50%;height:4px;margin-top:-2px;background:var(--c);transition:background-color var(--med) var(--ease)}
+.st{position:relative;flex-shrink:0;width:14px;height:14px;border-radius:50%;background:var(--surface);border:3px solid var(--c);transition:background-color var(--med) var(--ease),border-color var(--med) var(--ease)}
+.st.m{background:var(--c);box-shadow:inset 0 0 0 2px var(--surface)}
+.st.l{background:var(--c)}
+.st.h{border-radius:2px;transform:rotate(45deg) scale(.86);border-color:var(--ink)}
+.st.cur{width:22px;height:22px;border:5px solid var(--ink);background:var(--surface);transform:none;border-radius:50%;box-shadow:none}
+.line__ct{grid-area:ct;font-size:var(--t-sm);color:var(--muted);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.allbtn{flex-shrink:0;white-space:nowrap;min-height:32px;padding:0 var(--s3);background:var(--surface);border:1px solid var(--rule-2);font-size:var(--t-sm);font-weight:500;cursor:pointer;transition:border-color var(--med) var(--ease),background-color var(--med) var(--ease)}
+.allbtn:hover{border-color:var(--ink)}
+.allbtn:active{background:var(--ground)}
+.allbtn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
+
+/* mode tabs */
+.tabs-wrap{border-bottom:1px solid var(--rule)}
+.tabs{display:flex;gap:var(--s1);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.mode{flex-shrink:0;min-height:48px;padding:0 var(--s4);background:none;border:0;font-size:var(--t-md);font-weight:500;color:var(--muted);white-space:nowrap;cursor:pointer;box-shadow:inset 0 -3px 0 transparent;transition:color var(--med) var(--ease),box-shadow var(--med) var(--ease)}
+.mode small{display:none}
+.mode:hover{color:var(--ink);box-shadow:inset 0 -3px 0 var(--rule-2)}
+.mode:active{color:var(--ink-2)}
+.mode:focus-visible{outline-offset:-2px}
+.mode.on{color:var(--ink);font-weight:700;box-shadow:inset 0 -3px 0 var(--ink)}
+
+/* work area */
+.work{display:grid;grid-template-columns:minmax(0,1fr) 18rem;gap:var(--s7);align-items:start;padding-block:var(--s5) var(--s8)}
+.panel{min-width:0;min-height:20rem}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:var(--s2) var(--s4);flex-wrap:wrap;margin-bottom:var(--s3);font-size:var(--t-sm);color:var(--muted)}
+.meta__topic{display:flex;align-items:center;gap:var(--s2);color:var(--ink-2);font-weight:500}
+.meta__topic .badge{width:24px;height:24px;font-size:var(--t-xs)}
+.meta-stats{display:flex;gap:var(--s4);font-variant-numeric:tabular-nums}
+.small{font-size:var(--t-sm);color:var(--muted)}
+.mini{display:none;margin-bottom:var(--s3)}
+.mini .track{width:calc(var(--n) / 23 * 100%)}
+
+/* signature: the term card in its line colour */
+.flip{cursor:pointer;margin-bottom:var(--s4)}
+.face{display:flex;flex-direction:column;min-height:13rem;background:var(--surface);border-top:8px solid var(--c)}
+.front{justify-content:space-between;gap:var(--s4);padding:var(--s4) var(--s7) var(--s4)}
+.face .meta{margin:0 0 var(--s2);padding-bottom:var(--s3);border-bottom:1px solid var(--rule)}
+.front .term{font-size:var(--t-3xl);font-weight:800;letter-spacing:-.02em;line-height:1.02;overflow-wrap:break-word;min-width:0;text-wrap:balance}
+.front .hint{font-size:var(--t-sm);color:var(--muted);max-width:44ch}
+.back{display:none;padding:var(--s5) var(--s7) var(--s6)}
+.flip.turned .front{display:none}
+.flip.turned .back{display:flex}
+.back .term-s{font-size:var(--t-xl);font-weight:800;letter-spacing:-.01em;line-height:1.1;overflow-wrap:break-word}
+.sheet{margin:var(--s4) 0 0}
+.sheet>div{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:var(--s4);padding-block:var(--s3);border-top:1px solid var(--rule)}
+.sheet dt{font-size:var(--t-sm);color:var(--muted);padding-top:2px}
+.sheet dd{margin:0}
+.ru{font-size:var(--t-lg);font-weight:700;line-height:1.3}
+.def{max-width:68ch}
+.expl{max-width:68ch;color:var(--ink-2)}
+.kw{background:color-mix(in srgb,var(--c, var(--l3)) 22%,transparent);box-shadow:inset 0 -2px 0 var(--c, var(--l3));padding:0 1px}
+
+/* controls */
+.btns,.row{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s4)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-width:10rem;min-height:var(--control);padding:0 var(--s5);border:2px solid var(--ink);border-radius:0;font-size:var(--t-md);font-weight:700;line-height:1;white-space:nowrap;cursor:pointer;transition:background-color var(--med) var(--ease),color var(--med) var(--ease),transform var(--fast) var(--ease)}
+.b-main,.b-ok{background:var(--ink);color:var(--on-ink)}
+.b-main:hover,.b-ok:hover{background:var(--ink-2);border-color:var(--ink-2)}
+.b-soft,.b-bad{background:transparent;color:var(--ink)}
+.b-soft:hover,.b-bad:hover{background:var(--surface)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled,.btn:disabled:hover{opacity:.5;cursor:not-allowed;transform:none;background:transparent;color:var(--ink);border-color:var(--ink)}
+.b-main:disabled,.b-main:disabled:hover{background:var(--ink);color:var(--on-ink)}
+
+.q{max-width:68ch;margin:0 0 var(--s5);font-size:var(--t-lg);line-height:1.5}
+.q.term{font-size:var(--t-2xl);font-weight:800;letter-spacing:-.015em;line-height:1.1;overflow-wrap:break-word}
+.opts{display:grid;gap:var(--s2)}
+.opt{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s4);width:100%;min-height:var(--control);padding:var(--s3) var(--s4);background:var(--surface);border:1px solid var(--rule-2);border-radius:0;text-align:left;line-height:1.45;cursor:pointer;transition:border-color var(--med) var(--ease),background-color var(--med) var(--ease)}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:active:not(:disabled){background:var(--ground)}
+.opt:focus-visible{outline-offset:-2px}
+.opt:disabled{cursor:default}
+.opt.ok{background:var(--ok-wash);border-color:var(--ok)}
+.opt.bad{background:var(--bad-wash);border-color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)}
+.opt.ok::after,.opt.bad::after{flex-shrink:0;font-size:var(--t-sm);font-weight:700}
+.opt.ok::after{content:"верно";color:var(--ok)}
+.opt.bad::after{content:"неверно";color:var(--bad)}
+
+input[type=text],textarea{display:block;width:100%;min-height:var(--control);padding:var(--s2) var(--s3);background:var(--surface);border:1px solid var(--field);border-radius:0;font-size:var(--t-md);line-height:1.45}
+input[type=text]:hover,textarea:hover{border-color:var(--ink)}
+input[type=text]:focus-visible,textarea:focus-visible{outline:2px solid var(--ink);outline-offset:-1px}
+input[type=text]:disabled,textarea:disabled{opacity:.5;cursor:not-allowed}
+textarea{min-height:6.5rem;margin-top:var(--s2);resize:vertical}
+.small+input[type=text]{margin-top:var(--s3)}
+
+.fb{margin-top:var(--s4);padding:var(--s4) var(--s5);background:var(--surface);border-top:3px solid var(--fbc)}
+.fb.ok{--fbc:var(--ok)}.fb.bad{--fbc:var(--bad)}
+.fb__v{display:block;font-weight:700;color:var(--fbc)}
+.fb__term{display:block;margin-top:var(--s2);font-weight:700}
+.fb__ru{display:block;color:var(--ink-2)}
+.fb .small,.fb .def{display:block;margin-top:var(--s2)}
+.fb__line{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s1) var(--s4)}
+.gap{display:inline-block;min-width:5rem;border-bottom:3px solid var(--c, var(--ink));font-weight:700}
+
+.exam-head h2{font-size:var(--t-xl);font-weight:800;letter-spacing:-.01em}
+.exam-head p{margin-top:var(--s1)}
+.exam-item{padding-block:var(--s5);border-top:1px solid var(--rule)}
+.exam-head+.exam-item{margin-top:var(--s4)}
+.exam-term{display:block;font-weight:700}
+.done{padding-top:var(--s6)}
+.score{margin-top:var(--s1);font-size:var(--t-3xl);font-weight:800;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
+.done .small:last-of-type{margin-block:var(--s3) var(--s4);max-width:60ch}
+
+.list-sec+.list-sec{margin-top:var(--s6)}
+.list-sec h3{display:flex;align-items:center;gap:var(--s3);padding-bottom:var(--s3);border-bottom:3px solid var(--c);font-size:var(--t-lg);font-weight:800}
+.li{padding-block:var(--s4);border-bottom:1px solid var(--rule)}
+.li__head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s4)}
+.li__term{display:block;font-weight:700}
+.li__ru{display:block;color:var(--ink-2)}
+.box-badge{flex-shrink:0;font-size:var(--t-sm);color:var(--muted)}
+.box-badge.is-l{color:var(--ok)}.box-badge.is-h{color:var(--bad);font-weight:700}
+.li .def{margin-top:var(--s2)}
+.li .small{margin-top:var(--s2);max-width:68ch}
+.expl-k{font-weight:700;color:var(--ink)}
+.list-intro{margin-bottom:var(--s4)}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* legend and totals beside the work */
+.side{position:sticky;top:var(--s5);display:grid;gap:var(--s4)}
+.side h2{font-size:var(--t-sm);font-weight:700}
+.legend{display:grid;margin:0}
+.legend>div{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:var(--s3);padding-block:var(--s3);border-top:1px solid var(--rule)}
+.legend dt{font-size:var(--t-sm)}
+.legend dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.legend .st{--c:var(--ink-2);justify-self:center}
+.reset{justify-self:start;padding:var(--s1) 0;background:none;border:0;border-bottom:2px solid currentColor;color:var(--muted);font-size:var(--t-sm);cursor:pointer;transition:color var(--med) var(--ease)}
+.reset:hover{color:var(--ink)}
+.reset:active{color:var(--ink-2)}
+.reset.is-armed,.reset.is-armed:hover{color:var(--ink);font-weight:700}
+
+@media (pointer:coarse){:root{--control:48px}.line__tog{min-height:44px}}
+@media (max-width:60rem){
+  :root{--gut:24px}
+  .shell{display:flex;flex-direction:column}
+  .tabs-wrap{order:1}.work{display:contents}.panel{order:3;padding:var(--s4) var(--gut) 0}.map{order:4;margin-top:var(--s6);border-top:1px solid var(--rule)}.side{order:5;padding:var(--s5) var(--gut) var(--s7);background:var(--surface)}
+  .mini{display:block}
+  .side{position:static}
+  .map{padding-bottom:var(--s3)}
+}
+@media (max-width:40rem){
+  :root{--gut:16px;--t-3xl:2.5rem;--t-2xl:1.875rem}
+  .top__sub{display:none}
+  .line{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"tog ct" "track track";gap:0 var(--s2);padding-block:var(--s1)}
+  .line .track{margin:0 0 var(--s1) 32px;width:calc(var(--n) / 23 * (100% - 32px))}
+  .map__head h2{font-size:var(--t-xs)}
+  .line__tog{gap:var(--s2);font-size:var(--t-xs)}
+  .badge{width:24px;height:24px;font-size:var(--t-xs)}
+  .st{width:10px;height:10px;border-width:2px}
+  .st.m{box-shadow:inset 0 0 0 1.5px var(--surface)}
+  .st.cur{width:16px;height:16px;border-width:4px}
+  .track::before{height:3px;margin-top:-1.5px}
+  .line__ct{font-size:var(--t-xs)}
+  .front{padding:var(--s5) var(--s5) var(--s4);gap:var(--s5);min-height:14rem}
+  .back{padding:var(--s4) var(--s5) var(--s5)}
+  .sheet>div{grid-template-columns:minmax(0,1fr);gap:var(--s1)}
+  .btn{flex:1 1 8rem;min-width:0}
+  .fb{padding:var(--s4)}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <div class="brand">
+      <h1 class="wm" lang="en">IT Terms</h1>
+      <p class="top__sub">Тренажёр к зачёту · учим определения терминов на английском</p>
+    </div>
+    <p class="top__total" id="pText">Прогресс</p>
+  </div>
+</header>
+
+<div class="shell">
+  <section class="map" aria-labelledby="mapTitle">
+    <div class="in">
+      <div class="map__head">
+        <h2 id="mapTitle">Схема тем: нажми на линию, чтобы учить только её</h2>
+        <div id="chips"></div>
+      </div>
+      <div class="lines" id="lines"></div>
+    </div>
+  </section>
+
+  <div class="tabs-wrap"><div class="in"><nav class="tabs" id="modes" aria-label="Режим"></nav></div></div>
+
+  <div class="work in">
+    <main class="panel" id="panel"></main>
+    <aside class="side" aria-labelledby="legendTitle">
+      <h2 id="legendTitle">Как читать схему</h2>
+      <dl class="legend" id="pKey">
+        <div><i class="st l" aria-hidden="true"></i><dt>выучено</dt><dd data-k="L">0</dd></div>
+        <div><i class="st m" aria-hidden="true"></i><dt>в процессе</dt><dd data-k="M">0</dd></div>
+        <div><i class="st h" aria-hidden="true"></i><dt>трудные</dt><dd data-k="H">0</dd></div>
+        <div><i class="st" aria-hidden="true"></i><dt>ещё не видели</dt><dd data-k="U">0</dd></div>
+        <div><i class="st cur" aria-hidden="true"></i><dt>текущий термин</dt><dd></dd></div>
+      </dl>
+      <button class="reset" id="resetBtn">сбросить прогресс</button>
+    </aside>
+  </div>
+</div>
+
+<script>
+const SECTIONS=["Types of Computers","Hardware","Software","Networks","The Internet","Search Engines","Programming","Malware & Cybercrime","Data Security"];
+const T=[
+// TYPES OF COMPUTERS
+{s:0,t:"desktop PC",ru:"настольный компьютер",d:"Desktop PC is a personal computer designed for use in a single, stationary location, typically consisting of a system unit, monitor, keyboard, and mouse.",e:"Стоит на одном месте (stationary). Состав: системный блок, монитор, клавиатура, мышь.",k:["personal","single","stationary","location","system unit","monitor"]},
+{s:0,t:"laptop PC",ru:"ноутбук",d:"Laptop PC is a portable, lightweight computer with a hinged design, featuring a flat LCD screen, a built-in keyboard with a touchpad, and a battery for mobile use.",e:"Переносной и лёгкий, раскрывается на шарнире (hinged); плоский ЖК-экран, встроенная клавиатура с тачпадом, батарея.",k:["portable","lightweight","hinged","LCD","touchpad","battery"]},
+{s:0,t:"mainframe",ru:"мейнфрейм",d:"Mainframe is a large, powerful computer capable of supporting multiple users and thousands of simultaneous queries; it is often used for large-scale data processing in banks and big corporations.",e:"Большой мощный компьютер: много пользователей, тысячи запросов одновременно. Банки и крупные корпорации.",k:["large","powerful","multiple users","simultaneous","queries","banks"]},
+{s:0,t:"server",ru:"сервер",d:"Server is a central computer connected to a network of \"client\" workstations, designed to store data and provide services with higher processing power and memory than a standard workstation.",e:"Центральный компьютер в сети «клиентов»: хранит данные и даёт сервисы; мощнее обычной рабочей станции.",k:["central","network","client","store","services","processing power"]},
+{s:0,t:"supercomputer",ru:"суперкомпьютер",d:"Supercomputer is the fastest type of computer, containing tens of thousands of processors for simultaneous execution of data-intensive tasks such as weather forecasting and aerodynamics.",e:"Самый быстрый: десятки тысяч процессоров. Примеры задач — прогноз погоды, аэродинамика.",k:["fastest","tens of thousands","processors","simultaneous","weather","aerodynamics"]},
+{s:0,t:"tablet PC",ru:"планшет",d:"Tablet PC is a highly portable mobile device with a touch screen interface, typically lacking a physical keyboard and using a mobile operating system.",e:"Сенсорный экран, обычно без физической клавиатуры, мобильная ОС.",k:["portable","mobile","touch screen","lacking","keyboard","operating system"]},
+{s:0,t:"touchpad",ru:"тачпад, сенсорная панель",d:"Touchpad is a sensitive pad built into a laptop keyboard that allows the user to move the pointer on the screen by touch, serving as a replacement for a mouse.",e:"Сенсорная площадка в клавиатуре ноутбука — двигаешь указатель пальцем вместо мыши.",k:["sensitive","pad","laptop","pointer","touch","replacement"]},
+// HARDWARE
+{s:1,t:"Arithmetic Logic Unit (ALU)",ru:"арифметико-логическое устройство (АЛУ)",d:"Arithmetic Logic Unit (ALU) is the specific part of the CPU that performs actual arithmetic (e.g., addition, subtraction) and logical operations (e.g., AND, OR, NOT).",e:"Часть процессора, которая СЧИТАЕТ: сложение, вычитание и логические операции AND, OR, NOT.",k:["part","CPU","arithmetic","addition","subtraction","logical"]},
+{s:1,t:"BIOS (Basic Input/Output System)",ru:"BIOS, базовая система ввода-вывода",d:"BIOS (Basic Input/Output System) is a ROM chip on the motherboard containing firmware used to perform hardware initialization during the booting process.",e:"Микросхема ПЗУ на материнской плате; её прошивка «будит» оборудование при загрузке (booting).",k:["ROM","chip","motherboard","firmware","initialization","booting"]},
+{s:1,t:"bus",ru:"шина",d:"Bus is an electrical channel that carries signals and allows devices inside the computer to communicate with each other.",e:"Электрический канал внутри компьютера, по которому устройства «разговаривают» друг с другом.",k:["electrical","channel","signals","devices","communicate"]},
+{s:1,t:"Central Processing Unit (CPU)",ru:"центральный процессор (ЦП)",d:"Central Processing Unit (CPU) is the \"brain\" of the computer, built into a single chip (microprocessor), responsible for executing program instructions and coordinating all other units.",e:"«Мозг» компьютера на одном чипе (микропроцессор): выполняет команды программ и координирует остальные блоки.",k:["brain","chip","microprocessor","executing","instructions","coordinating"]},
+{s:1,t:"clock speed",ru:"тактовая частота",d:"Clock speed is the measurement of how many cycles a CPU executes per second, typically measured in gigahertz (GHz).",e:"Сколько циклов процессор выполняет в секунду; измеряется в гигагерцах (ГГц).",k:["measurement","cycles","CPU","second","gigahertz"]},
+{s:1,t:"control unit",ru:"устройство управления",d:"Control Unit is the component of the CPU that interprets instructions from the user's program and directs the rest of the hardware to execute them.",e:"Часть процессора, которая РАСШИФРОВЫВАЕТ команды программы и РУКОВОДИТ остальным «железом». (ALU — считает, control unit — управляет.)",k:["component","CPU","interprets","instructions","directs","hardware"]},
+{s:1,t:"expansion slot",ru:"слот расширения",d:"Expansion slot is a socket on the motherboard that allows users to install expansion cards to add features like sound or network capabilities.",e:"Разъём на материнской плате для плат расширения (звук, сеть).",k:["socket","motherboard","install","cards","sound","network"]},
+{s:1,t:"hardware",ru:"аппаратное обеспечение, «железо»",d:"Hardware is any physical, electronic, or mechanical part of a computer system that can be seen or touched.",e:"Всё физическое, что можно увидеть или потрогать. Противоположность — software.",k:["physical","electronic","mechanical","part","seen","touched"]},
+{s:1,t:"input device",ru:"устройство ввода",d:"Input device is a hardware unit that enables the user to enter data into the computer's memory, such as a keyboard, mouse, or scanner.",e:"Через него данные ВВОДЯТ в память: клавиатура, мышь, сканер.",k:["hardware","enter","data","memory","keyboard","scanner"]},
+{s:1,t:"Instruction register (IR)",ru:"регистр команд",d:"Instruction register (IR) is a CPU register that holds the instruction that is being executed now.",e:"Хранит команду, которая выполняется СЕЙЧАС. Пара к program counter (хранит СЛЕДУЮЩУЮ).",k:["CPU","register","holds","instruction","executed","now"]},
+{s:1,t:"motherboard",ru:"материнская плата",d:"Motherboard is the main circuit board of a computer that holds the CPU, memory chips, expansion slots, and controllers for peripherals.",e:"Главная плата: на ней процессор, память, слоты расширения, контроллеры периферии.",k:["main","circuit","CPU","memory","slots","controllers"]},
+{s:1,t:"mouse",ru:"мышь",d:"Mouse is a small input device used to specify the position of the cursor or to make choices from menus.",e:"Маленькое устройство ввода: задаёт положение курсора и выбирает пункты меню.",k:["small","input","position","cursor","choices","menus"]},
+{s:1,t:"output device",ru:"устройство вывода",d:"Output device is any peripheral that allows the user to extract or view the finished results from the system, such as a monitor or printer.",e:"Через него получают/видят готовый результат: монитор, принтер.",k:["peripheral","extract","view","results","monitor","printer"]},
+{s:1,t:"peripherals",ru:"периферийные устройства",d:"Peripherals are physical units attached to the computer, including input, output, and storage devices.",e:"Всё, что подключается к компьютеру: устройства ввода, вывода и хранения.",k:["physical","units","attached","input","output","storage"]},
+{s:1,t:"Program counter (PC)",ru:"счётчик команд",d:"Program counter (PC) is a CPU register that keeps track of the next instruction to be performed.",e:"Регистр, который помнит, какая команда СЛЕДУЮЩАЯ. Здесь PC ≠ personal computer!",k:["CPU","register","track","next","instruction","performed"]},
+{s:1,t:"RAM (Random Access Memory)",ru:"оперативная память (ОЗУ)",d:"RAM (Random Access Memory) is volatile main memory used to temporarily store data and instructions while they are being processed by the CPU; its contents are lost when power is turned off.",e:"Энергозависимая (volatile): хранит данные ВРЕМЕННО, при выключении всё стирается. Пара к ROM.",k:["volatile","main","temporarily","processed","lost","power"]},
+{s:1,t:"registers",ru:"регистры",d:"Registers are high-speed memory units within the CPU used to store and control data immediately needed for instruction execution.",e:"Сверхбыстрые ячейки памяти ВНУТРИ процессора для данных, нужных прямо сейчас.",k:["high-speed","memory","CPU","store","immediately","execution"]},
+{s:1,t:"ROM (Read Only Memory)",ru:"ПЗУ, постоянное запоминающее устройство",d:"ROM (Read Only Memory) is non-volatile memory containing permanent instructions and routines for basic CPU operations, such as the BIOS.",e:"Энергонезависимая (non-volatile): хранит постоянные инструкции, например BIOS. Пара к RAM.",k:["non-volatile","permanent","instructions","routines","basic","BIOS"]},
+{s:1,t:"scanner",ru:"сканер",d:"Scanner is an input device that converts images, printed text or handwriting into a digital image.",e:"Устройство ввода: превращает картинки, печатный и рукописный текст в цифровое изображение.",k:["input","converts","images","printed","handwriting","digital"]},
+{s:1,t:"speaker",ru:"динамик, колонка",d:"Speaker is a device that provides sound output.",e:"Выводит звук.",k:["device","provides","sound","output"]},
+{s:1,t:"storage device",ru:"запоминающее устройство, накопитель",d:"Storage device is a peripheral device used for permanent or long-term storage of data and programs, such as hard drives or flash drives.",e:"Для ПОСТОЯННОГО (долгого) хранения данных и программ: жёсткий диск, флешка.",k:["peripheral","permanent","long-term","programs","hard","flash"]},
+// SOFTWARE
+{s:2,t:"CLI",ru:"интерфейс командной строки (command-line interface)",d:"CLI is the way to interact with a computer system through typing various commands in the form of lines of text.",e:"Общаемся с компьютером, ПЕЧАТАЯ команды строками текста. Пара к GUI.",k:["interact","typing","commands","lines","text"]},
+{s:2,t:"compatible",ru:"совместимый",d:"Compatible means being able to work with another device or program.",e:"Может работать вместе с другим устройством или программой.",k:["able","work","another","device","program"]},
+{s:2,t:"cooperative multitasking",ru:"кооперативная (невытесняющая) многозадачность",d:"Cooperative multitasking is a computer multitasking technique in which the operating system never initiates a context switch from a running process to another process.",e:"ОС НИКОГДА сама не переключает процессы — программы «уступают» друг другу добровольно. Пара к preemptive.",k:["technique","operating system","never","initiates","context switch","process"]},
+{s:2,t:"device driver",ru:"драйвер устройства",d:"Device driver is a type of software that controls specific hardware of the computer system.",e:"Программа, которая управляет конкретным устройством («железом»).",k:["type","software","controls","specific","hardware"]},
+{s:2,t:"firmware",ru:"микропрограмма, встроенное ПО (прошивка)",d:"Firmware is permanent software or set of instructions stored in ROM of the computer system.",e:"Постоянное ПО, «зашитое» в ПЗУ (ROM).",k:["permanent","software","set","instructions","stored","ROM"]},
+{s:2,t:"GUI",ru:"графический интерфейс пользователя",d:"GUI is a user-friendly interface based on graphics; it uses a WIMP environment.",e:"Удобный интерфейс на графике. WIMP = Windows, Icons, Menus, Pointer. Пара к CLI.",k:["user-friendly","interface","based","graphics","WIMP"]},
+{s:2,t:"open-source software",ru:"ПО с открытым исходным кодом",d:"Open-source software is a type of computer software whose copyright holder grants users the rights to use, study, change, and distribute the software to anyone and for any purpose.",e:"Правообладатель разрешает использовать, изучать, менять и распространять — кому угодно и для чего угодно. Запомни 4 глагола: use – study – change – distribute.",k:["copyright","grants","rights","study","change","distribute"]},
+{s:2,t:"operating system",ru:"операционная система",d:"Operating system is a set of programs that manage the computer's hardware resources, establish a user interface, and provide the environment for application programs to run.",e:"Набор программ: управляет ресурсами «железа», даёт интерфейс и среду для запуска приложений.",k:["programs","manage","resources","interface","environment","application"]},
+{s:2,t:"preemptive multitasking",ru:"вытесняющая многозадачность",d:"Preemptive multitasking is a type of multitasking where the operating system can initiate a context switch to satisfy the scheduling policy's priority, thus preempting the active task.",e:"ОС САМА прерывает активную задачу и переключается по приоритету. Пара к cooperative (там ОС не вмешивается).",k:["operating system","initiate","context switch","scheduling","priority","preempting"]},
+{s:2,t:"proprietary software",ru:"проприетарное (несвободное) ПО",d:"Proprietary software is non-free software whose users are not allowed to share, modify it, and distribute the modifications.",e:"Несвободное ПО: нельзя делиться, менять и распространять изменения. Противоположность open-source.",k:["non-free","allowed","share","modify","distribute","modifications"]},
+{s:2,t:"spreadsheet",ru:"электронная таблица",d:"Spreadsheet is a computer application for organization, analysis and storage of data in a tabular form.",e:"Программа для организации, анализа и хранения данных в ТАБЛИЦЕ (Excel).",k:["application","organization","analysis","storage","data","tabular"]},
+{s:2,t:"word processor",ru:"текстовый редактор (процессор)",d:"Word processor is a computer application used to compose and edit texts.",e:"Программа, чтобы писать и редактировать тексты (Word).",k:["computer","application","compose","edit","texts"]},
+// NETWORKS
+{s:3,t:"ad hoc topology",ru:"топология ad hoc (беспроводная одноранговая)",d:"Ad hoc topology is a wireless peer-to-peer network that does not rely on the existing infrastructure.",e:"Беспроводная сеть «устройство к устройству» без роутеров и прочей инфраструктуры.",k:["wireless","peer-to-peer","network","rely","existing","infrastructure"]},
+{s:3,t:"Bluetooth",ru:"Bluetooth (блютус)",d:"Bluetooth is a wireless technology that allows mobile devices and other peripheral devices to communicate over short distances.",e:"Беспроводная связь мобильных и периферийных устройств на КОРОТКИХ расстояниях.",k:["wireless","technology","mobile","peripheral","communicate","short"]},
+{s:3,t:"bus topology",ru:"топология «шина»",d:"Bus topology is a network setup where all nodes (computers, servers, printers) connect directly to a single, central cable, known as the backbone or bus.",e:"Все узлы подключены к ОДНОМУ общему кабелю — магистрали (backbone).",k:["nodes","connect","directly","single","cable","backbone"]},
+{s:3,t:"client-server network",ru:"клиент-серверная сеть",d:"Client-server network is a computing model in which multiple clients connect to a central server to access resources, such as files, applications, and data.",e:"Много клиентов подключаются к центральному серверу за файлами, приложениями и данными.",k:["computing","model","multiple","clients","central","resources"]},
+{s:3,t:"computer network",ru:"компьютерная сеть",d:"Computer network is a group of computers that use a set of common communication protocols over digital interconnections for the purpose of sharing resources located on or provided by the network nodes.",e:"Группа компьютеров с общими протоколами связи — чтобы делиться ресурсами узлов.",k:["group","common","protocols","interconnections","sharing","resources"]},
+{s:3,t:"hybrid topology",ru:"гибридная (смешанная) топология",d:"Hybrid topology is a network structure that combines two or more different types of topologies into a single system.",e:"Две и более разных топологии объединены в одну систему.",k:["structure","combines","different","types","topologies","single"]},
+{s:3,t:"Internet Protocol (IP) address",ru:"IP-адрес",d:"Internet Protocol (IP) address is the unique identifying number assigned to every device connected to the internet.",e:"Уникальный номер каждого устройства в интернете.",k:["unique","identifying","number","assigned","device","connected"]},
+{s:3,t:"latency",ru:"задержка (латентность)",d:"Latency is the time delay between a user's action (request) and the system's response, typically measured in milliseconds (ms).",e:"Время между действием (запросом) и ответом системы; в миллисекундах. «Пинг».",k:["time","delay","action","request","response","milliseconds"]},
+{s:3,t:"Local area network (LAN)",ru:"локальная сеть",d:"Local area network (LAN) is a collection of devices connected together in one physical location, such as a building, office, or home.",e:"Устройства в ОДНОМ месте: здание, офис, дом. LAN < MAN < WAN.",k:["collection","devices","connected","physical","location","building"]},
+{s:3,t:"mesh topology",ru:"ячеистая топология",d:"Mesh topology is a network configuration where every device is interconnected with every other device, providing multiple routes for data to travel.",e:"КАЖДОЕ устройство связано с КАЖДЫМ → у данных много маршрутов.",k:["configuration","every","interconnected","multiple","routes","data"]},
+{s:3,t:"Metropolitan Area Network (MAN)",ru:"городская сеть",d:"Metropolitan Area Network (MAN) is a high-speed network that interconnects multiple LANs (local area networks) within a specific geographic area, such as a city, large campus, or municipality.",e:"Скоростная сеть, объединяющая несколько LAN в пределах города или кампуса. LAN < MAN < WAN.",k:["high-speed","interconnects","multiple","LANs","geographic","city"]},
+{s:3,t:"network bridge",ru:"сетевой мост",d:"Network bridge is a hardware component connecting networks that use the same protocol.",e:"Соединяет сети с ОДИНАКОВЫМ протоколом. Пара к gateway (там протоколы разные).",k:["hardware","component","connecting","networks","same","protocol"]},
+{s:3,t:"network gateway",ru:"сетевой шлюз",d:"Network gateway is a device or software used to enable communication between two networks that may be using different protocols.",e:"Связывает сети с РАЗНЫМИ протоколами. Пара к bridge (там протокол одинаковый).",k:["device","software","communication","networks","different","protocols"]},
+{s:3,t:"network hub",ru:"сетевой концентратор (хаб)",d:"Network hub is a node that broadcasts data to every computer or Ethernet-based device connected to it without restriction.",e:"Рассылает данные ВСЕМ подключённым без разбора. Пара к switch.",k:["node","broadcasts","data","every","connected","restriction"]},
+{s:3,t:"network switch",ru:"сетевой коммутатор (свитч)",d:"Network switch is identical to a network hub, but unlike a hub, a switch forwards data to the specific device only based on its MAC address.",e:"Как хаб, но отправляет данные только НУЖНОМУ устройству — по MAC-адресу.",k:["identical","hub","unlike","forwards","specific","MAC"]},
+{s:3,t:"network topology",ru:"топология сети",d:"Network topology is the configuration of the elements (nodes) of a network.",e:"Схема расположения и соединения узлов сети.",k:["configuration","elements","nodes"]},
+{s:3,t:"peer-to-peer network",ru:"одноранговая сеть (P2P)",d:"Peer-to-peer network is a network architecture in which all the computers have the same capabilities, i.e. share files and peripherals, without requiring a separate server computer.",e:"Все компьютеры равны, делятся файлами и периферией напрямую — сервер не нужен.",k:["architecture","same","capabilities","share","peripherals","server"]},
+{s:3,t:"ring topology",ru:"топология «кольцо»",d:"Ring topology is a LAN topology, in which all devices are interconnected in a continuous loop.",e:"Устройства соединены в замкнутую петлю (кольцо).",k:["LAN","devices","interconnected","continuous","loop"]},
+{s:3,t:"router",ru:"маршрутизатор (роутер)",d:"Router is a networking device that can send data packets from one network to another.",e:"Пересылает пакеты данных из одной сети в другую.",k:["networking","device","send","data","packets","another"]},
+{s:3,t:"star topology",ru:"топология «звезда»",d:"Star topology is a LAN topology, in which all data flows through a central hub, a common connection point for the devices on the network.",e:"Все данные идут через центральный хаб — общую точку подключения.",k:["LAN","data","flows","central","hub","connection"]},
+{s:3,t:"Wide Area Network (WAN)",ru:"глобальная сеть",d:"Wide Area Network (WAN) is a type of computer network that connects computers and other devices over a large geographical area (a country or a continent).",e:"Сеть на огромной территории — страна или континент. LAN < MAN < WAN.",k:["connects","devices","large","geographical","country","continent"]},
+{s:3,t:"wired networks",ru:"проводные сети",d:"Wired networks are communication systems that connect devices (computers, printers, servers) using physical cables, such as Ethernet (twisted pair), fiber optics, or coaxial cables, to a central router or switch.",e:"Устройства соединены физическими кабелями (витая пара, оптоволокно, коаксиал) с роутером или свитчем.",k:["communication","physical","cables","Ethernet","fiber","coaxial"]},
+{s:3,t:"Wireless LAN (WLAN)",ru:"беспроводная локальная сеть",d:"Wireless LAN (WLAN) is a wireless computer network that forms a local area network by linking devices over Wi-Fi radio signals.",e:"Локальная сеть без проводов — по радиосигналам Wi-Fi.",k:["wireless","local","linking","devices","Wi-Fi","radio"]},
+// THE INTERNET
+{s:4,t:"bandwidth",ru:"пропускная способность",d:"Bandwidth is the measure of how much information can pass through a data connection in a given amount of time, measured in bits per second.",e:"Сколько информации проходит через соединение за единицу времени; в битах в секунду.",k:["measure","information","pass","connection","time","bits"]},
+{s:4,t:"cellular network",ru:"сотовая сеть",d:"Cellular network is a radio-based communication network distributed over land areas called cells, each served by a fixed-location transceiver, known as a cell tower.",e:"Радиосеть, поделённая на «соты» (cells); каждую обслуживает вышка (cell tower).",k:["radio-based","distributed","land","cells","transceiver","tower"]},
+{s:4,t:"dial-up connection",ru:"коммутируемое подключение (dial-up)",d:"Dial-up connection is the most archaic way to access the Internet which used a standard phone line and analog modem. This technology pre-existed the DSL connection and used one and the same frequency to transmit voice and data signal.",e:"Самый древний способ: обычная телефонная линия + аналоговый модем; голос и данные на ОДНОЙ частоте (либо звонишь, либо в интернете).",k:["archaic","phone","analog","modem","DSL","frequency"]},
+{s:4,t:"Digital Subscriber Line (DSL)",ru:"цифровая абонентская линия",d:"Digital Subscriber Line is a broadband communication technology designed for the use on telephone lines; it allows a single phone connection to be used for both Internet service and voice calls at the same time.",e:"Широкополосный доступ по телефонной линии: интернет и звонки ОДНОВРЕМЕННО (в отличие от dial-up).",k:["broadband","telephone","single","Internet","voice","same time"]},
+{s:4,t:"fiber-optic technology",ru:"оптоволоконная технология",d:"Fiber-optic technology is the fastest wired way to access the Internet transmitting information as pulses of light through strands of fiber made of glass or plastic over long distances.",e:"Самый быстрый проводной способ: информация идёт импульсами СВЕТА по стеклянным/пластиковым нитям.",k:["fastest","wired","pulses","light","glass","plastic"]},
+{s:4,t:"TCP/IP stack",ru:"стек протоколов TCP/IP",d:"The TCP/IP stack is a four-layer protocol model used on the Internet to govern how data is transmitted between computers. It is named after the two main protocols TCP and IP and is widely used as a framework to model communication in a network.",e:"Четырёхуровневая модель протоколов: как данные передаются между компьютерами в интернете. Названа по двум главным протоколам.",k:["four-layer","protocol","model","transmitted","computers","framework"]},
+{s:4,t:"World Wide Web (WWW)",ru:"Всемирная паутина",d:"The World Wide Web (WWW) is an information system accessible through the Internet where documents and other web resources are identified by a Uniform Resource Locator (URL).",e:"Информационная система ВНУТРИ интернета; у каждого документа есть адрес — URL. WWW ≠ Internet!",k:["information","system","Internet","documents","resources","URL"]},
+// SEARCH ENGINES
+{s:5,t:"ranking",ru:"ранжирование",d:"Ranking is the process of ordering the search results from most relevant to least relevant.",e:"Сортировка результатов поиска от самых релевантных к наименее.",k:["process","ordering","results","relevant","least"]},
+{s:5,t:"web crawler",ru:"поисковый робот (краулер, «паук»)",d:"Web crawler is a special program also known as a spider that regularly browses the web to discover new content. It works by following hyperlinks from page to page and storing copies of the pages in a search engine's index.",e:"Программа-«паук»: ходит по ссылкам, находит новые страницы и сохраняет их копии в индекс поисковика.",k:["program","spider","browses","discover","hyperlinks","index"]},
+{s:5,t:"human-powered directories",ru:"каталоги, составляемые людьми",d:"Human-powered directories are systems that depend on human editors for their listings. A directory gets its information from submissions, which include a short description to the directory for the entire site, or from editors who write one for sites they review. When a user query is entered, the system looks for matches only in the descriptions submitted.",e:"Списки сайтов ведут люди-редакторы; поиск идёт ТОЛЬКО по присланным описаниям сайтов, а не по самим страницам.",k:["human","editors","listings","submissions","description","matches"]},
+{s:5,t:"meta-search engine",ru:"метапоисковая система",d:"Meta-search engine is a type of search engine which does not have a database of indexed pages of its own. Instead, it sends users’ queries to several other search engines and compiles top results from each into one overall list.",e:"Своей базы нет: отправляет запрос в несколько поисковиков и собирает их лучшие результаты в один список.",k:["database","indexed","sends","queries","several","compiles"]},
+{s:5,t:"search bar",ru:"строка поиска",d:"Search bar is a field on the screen that allows users to enter keywords or phrases to find specific content.",e:"Поле на экране, куда вводят ключевые слова или фразы.",k:["field","screen","enter","keywords","phrases","content"]},
+{s:5,t:"web browser",ru:"веб-браузер",d:"Web browser is software that serves as a gateway to the World Wide Web. It identifies individual URLs and displays the corresponding page on the user’s device.",e:"Программа-«ворота» во Всемирную паутину: находит страницу по URL и показывает её. Браузер ≠ поисковик!",k:["software","gateway","URLs","displays","page","device"]},
+{s:5,t:"search engine",ru:"поисковая система (поисковик)",d:"Search engine is software system that scans, indexes, and retrieves web content to help users find information online.",e:"Сканирует, индексирует и выдаёт веб-контент (Google, Яндекс). Три глагола: scans – indexes – retrieves.",k:["software","scans","indexes","retrieves","find","online"]},
+{s:5,t:"hyperlink",ru:"гиперссылка",d:"Hyperlink is a highlighted word or image in a hypertext document that takes a user to another location when he/she clicks on it.",e:"Выделенное слово или картинка: кликаешь — и переходишь в другое место.",k:["highlighted","word","image","hypertext","location","clicks"]},
+// PROGRAMMING
+{s:6,t:"assembly language",ru:"язык ассемблера",d:"Assembly language is a low-level programming language that uses symbolic instructions rather than raw binary coding to communicate directly with a computer's hardware.",e:"Язык низкого уровня: символьные команды вместо двоичного кода, работает напрямую с «железом».",k:["low-level","symbolic","instructions","binary","directly","hardware"]},
+{s:6,t:"object-oriented programming (OOP)",ru:"объектно-ориентированное программирование (ООП)",d:"Object-oriented programming (OOP) is a programming paradigm in computer science that relies on the concept of classes and objects. Objects are defined as software entities that encapsulate data and functions.",e:"Парадигма на основе классов и объектов; объект «упаковывает» в себе данные и функции. Три кита ООП: inheritance, polymorphism, encapsulation.",k:["paradigm","classes","objects","entities","encapsulate","functions"]},
+{s:6,t:"compiler",ru:"компилятор",d:"Compiler is a special program that converts a source program (written in a high-level language) into object code in one go.",e:"Переводит ВСЮ программу в объектный код СРАЗУ (in one go). Пара к interpreter (построчно).",k:["converts","source","high-level","object","code","one go"]},
+{s:6,t:"interpreter",ru:"интерпретатор",d:"Interpreter is a special program that translates the source code line by line, as the program is running.",e:"Переводит код ПОСТРОЧНО во время работы программы. Пара к compiler (всё сразу).",k:["translates","source","code","line","running"]},
+{s:6,t:"inheritance",ru:"наследование",d:"Inheritance is the ability of one class of objects to use properties and behavior of another class.",e:"Один класс «наследует» свойства и поведение другого.",k:["ability","class","objects","properties","behavior","another"]},
+{s:6,t:"polymorphism",ru:"полиморфизм",d:"Polymorphism is a programming language's ability to process objects differently depending on their data type or class.",e:"Одна и та же операция работает с объектами ПО-РАЗНОМУ в зависимости от их типа или класса.",k:["ability","process","objects","differently","type","class"]},
+{s:6,t:"encapsulation",ru:"инкапсуляция",d:"Encapsulation is a fundamental concept that combines data (attributes) and methods (functions) into a single unit.",e:"Данные (атрибуты) и методы (функции) объединены в одно целое — «капсулу».",k:["fundamental","combines","data","attributes","methods","single unit"]},
+{s:6,t:"source code",ru:"исходный код",d:"Source code is a set of instructions typically written in a high-level programming language that defines how a program or application should function.",e:"Инструкции на языке высокого уровня, которые определяют, как программа должна работать.",k:["set","instructions","high-level","language","defines","function"]},
+{s:6,t:"machine code",ru:"машинный код",d:"Machine code is a code made of just two numbers (0 and 1).",e:"Код только из нулей и единиц.",k:["code","made","two","numbers","0","1"]},
+{s:6,t:"debugging",ru:"отладка",d:"Debugging is the technique of detecting and correcting errors which may occur in programs.",e:"Поиск и исправление ошибок в программах (bug = «жучок», ошибка).",k:["technique","detecting","correcting","errors","programs"]},
+// MALWARE & CYBERCRIME
+{s:7,t:"adware",ru:"рекламное ПО (адваре)",d:"Adware is a form of financially supported malware that usually presents itself as unwanted commercials.",e:"Вредонос, который зарабатывает на навязчивой рекламе. ad = реклама.",k:["financially","supported","malware","unwanted","commercials"]},
+{s:7,t:"backdoor",ru:"бэкдор, «чёрный ход»",d:"Backdoor is a technique that involves leaving, within a completed program, an illicit program that allows unauthorized and unknown entry.",e:"В готовой программе оставляют тайную лазейку для незаметного несанкционированного входа.",k:["technique","leaving","completed","illicit","unauthorized","entry"]},
+{s:7,t:"DDoS attack",ru:"DDoS-атака (атака «отказ в обслуживании»)",d:"DDoS attack is an attack where hackers overload networks and servers with traffic so that computer systems are unable to keep up with legitimate needs.",e:"Сеть и серверы заваливают трафиком, и они не справляются с обычными (законными) запросами.",k:["hackers","overload","networks","servers","traffic","legitimate"]},
+{s:7,t:"hijacking",ru:"угон (перехват) сайта",d:"Hijacking is a type of cybercrime which involves redirecting anyone trying to visit a certain site elsewhere.",e:"Посетителей сайта перенаправляют куда-то ещё. hijack = угнать.",k:["cybercrime","redirecting","trying","visit","site","elsewhere"]},
+{s:7,t:"keylogger",ru:"кейлоггер, клавиатурный шпион",d:"Keylogger is a type of spyware used to monitor and record each keystroke on a specific keyboard. The information is gathered and sent to the attacker. This malware is most often used for stealing passwords.",e:"Шпион, записывающий каждое нажатие клавиш и отправляющий злоумышленнику. Чаще всего — для кражи паролей.",k:["spyware","monitor","record","keystroke","attacker","passwords"]},
+{s:7,t:"miner",ru:"майнер",d:"Miner is a virus which uses your computer power to earn cryptocurrency for others.",e:"Вирус, который тратит мощность твоего компьютера на добычу криптовалюты для кого-то другого.",k:["virus","computer","power","earn","cryptocurrency","others"]},
+{s:7,t:"misdirection routine",ru:"механизм маскировки (вируса)",d:"Misdirection routine is the component that allows a virus to hide itself.",e:"Часть вируса, которая его ПРЯЧЕТ. Части вируса: misdirection (прячет), reproduction (размножает), trigger (запускает), payload (вредит).",k:["component","allows","virus","hide"]},
+{s:7,t:"payload",ru:"полезная нагрузка (разрушительная часть вируса)",d:"Payload is the component of a virus that does the damage to the computer system.",e:"Часть вируса, которая НАНОСИТ ВРЕД. Её запускает trigger.",k:["component","virus","damage","system"]},
+{s:7,t:"phishing",ru:"фишинг",d:"Phishing is a type of cybercrime where the attacker sends a fake message designed to trick a person into revealing sensitive information to the attacker.",e:"Поддельное сообщение, чтобы обманом выманить личные данные. Звучит как fishing — «ловля на крючок».",k:["cybercrime","attacker","fake","message","trick","sensitive"]},
+{s:7,t:"piracy",ru:"пиратство",d:"Piracy is unauthorized copying of a program for sale or distributing to other users.",e:"Незаконное копирование программ для продажи или раздачи.",k:["unauthorized","copying","program","sale","distributing"]},
+{s:7,t:"ransomware",ru:"программа-вымогатель",d:"Ransomware is a type of malware that threatens to publish the victim’s data, encrypts the victim’s data or blocks access to the device unless a payment is made.",e:"Шифрует или блокирует данные, угрожает их опубликовать — пока не заплатишь выкуп (ransom).",k:["malware","threatens","publish","encrypts","blocks","payment"]},
+{s:7,t:"reproduction routine",ru:"механизм размножения (вируса)",d:"Reproduction routine is the component that allows the virus to self-replicate and infect other programs.",e:"Часть вируса, которая его КОПИРУЕТ и заражает другие программы.",k:["component","virus","self-replicate","infect","programs"]},
+{s:7,t:"salami shaving",ru:"«салями» (кража мелкими суммами)",d:"Salami shaving is a computer crime in which a program is altered so that it transfers a small amount of money from a large number of accounts to make a large profit.",e:"Программу меняют так, чтобы она снимала по чуть-чуть с огромного числа счетов — как тонкие ломтики салями.",k:["crime","altered","transfers","small","accounts","profit"]},
+{s:7,t:"spyware",ru:"шпионское ПО",d:"Spyware is malicious software designed to enter a computer device, gather data about a person or organization and forward it to a third party without a user’s consent.",e:"Проникает в устройство, собирает данные и передаёт третьим лицам без согласия пользователя.",k:["malicious","enter","gather","data","third party","consent"]},
+{s:7,t:"trigger",ru:"триггер (механизм запуска вируса)",d:"Trigger is the component of a virus that activates payload.",e:"Часть вируса, которая ЗАПУСКАЕТ payload.",k:["component","virus","activates","payload"]},
+{s:7,t:"Trojan",ru:"троян, троянская программа",d:"Trojan is a type of malware that misleads users of its true intent by pretending to be a useful program.",e:"Притворяется полезной программой, скрывая истинную цель — как троянский конь.",k:["malware","misleads","true","intent","pretending","useful"]},
+{s:7,t:"website defacement",ru:"дефейс (подмена содержимого сайта)",d:"Website defacement is a cybercrime which involves changing the information shown on another person's website.",e:"Взлом чужого сайта и подмена того, что на нём показано.",k:["cybercrime","changing","information","shown","another","website"]},
+{s:7,t:"worm",ru:"червь",d:"Worm is a standalone malicious computer program that replicates itself to infect other computers. It is able to spread across the network directly without attaching itself to a host file.",e:"Самостоятельная программа: копирует себя и сама ползёт по сети, НЕ прикрепляясь к файлу (в отличие от вируса).",k:["standalone","replicates","infect","spread","network","host"]},
+// DATA SECURITY
+{s:8,t:"antivirus software",ru:"антивирусная программа",d:"Antivirus software is designed to detect, prevent and take action to disarm or remove malicious software from your computer such as viruses, worms and Trojan horses.",e:"Обнаруживает, предотвращает, обезвреживает и удаляет вредоносные программы.",k:["detect","prevent","disarm","remove","malicious","viruses"]},
+{s:8,t:"asymmetric encryption (public-key cryptography)",ru:"асимметричное шифрование (криптография с открытым ключом)",d:"Asymmetric encryption (or public-key cryptography) is a security method that uses a mathematically linked pair of keys — a public key for encryption and a private key for decryption — to protect data.",e:"ДВА связанных ключа: открытый (public) — шифрует, закрытый (private) — расшифровывает. Пара к symmetric (один ключ).",k:["pair","keys","public","encryption","private","decryption"]},
+{s:8,t:"brute force",ru:"атака перебором (брутфорс)",d:"Brute force is a cybersecurity threat where a hacker attempts to access a system by systematically testing different passwords.",e:"Хакер подбирает пароль, перебирая варианты один за другим. brute force = «грубая сила».",k:["threat","hacker","access","systematically","testing","passwords"]},
+{s:8,t:"ciphertext",ru:"шифротекст",d:"Ciphertext is encrypted text transformed from plaintext using an encryption algorithm.",e:"Зашифрованный текст, полученный из открытого (plaintext) с помощью алгоритма.",k:["encrypted","text","transformed","plaintext","algorithm"]},
+{s:8,t:"cryptanalysis",ru:"криптоанализ",d:"Cryptanalysis is a method of spotting a weakness in the cipher aiming to decrypt encoded data.",e:"Ищем слабое место шифра, чтобы расшифровать данные (без ключа).",k:["method","spotting","weakness","cipher","decrypt","encoded"]},
+{s:8,t:"cryptographic key",ru:"криптографический ключ",d:"Cryptographic key is a randomized string of bits used to encrypt and/or decrypt data.",e:"Случайная строка битов для шифрования и/или расшифровки.",k:["randomized","string","bits","encrypt","decrypt"]},
+{s:8,t:"cryptography",ru:"криптография",d:"Cryptography is the process of hiding or coding information so that only the person a message was intended for can read it.",e:"Скрываем (кодируем) информацию, чтобы прочитал только адресат.",k:["process","hiding","coding","information","intended","read"]},
+{s:8,t:"cybersecurity",ru:"кибербезопасность",d:"Cybersecurity is the practice employed to protect and secure computers, servers, networks, mobile devices, electronic systems, and data from being attacked.",e:"Практика защиты компьютеров, серверов, сетей, устройств и данных от атак.",k:["practice","protect","secure","networks","data","attacked"]},
+{s:8,t:"differential backup",ru:"дифференциальное резервное копирование",d:"Differential backup is a data protection method that copies all files changed since the last full backup.",e:"Копируем все файлы, изменённые с момента последней ПОЛНОЙ копии.",k:["protection","method","copies","files","changed","full backup"]},
+{s:8,t:"encryption",ru:"шифрование",d:"Encryption is a way of encoding data so that only authorized parties can understand the information.",e:"Кодируем данные, чтобы понять их могли только те, у кого есть доступ.",k:["way","encoding","data","authorized","parties","understand"]},
+{s:8,t:"firewall",ru:"межсетевой экран (файрвол, брандмауэр)",d:"Firewall is a combination of software and hardware used to protect private networks by filtering incoming data traffic.",e:"Программы + «железо», которые защищают частную сеть, ФИЛЬТРУЯ входящий трафик.",k:["combination","software","hardware","protect","filtering","incoming"]},
+{s:8,t:"heuristic scanning",ru:"эвристическое сканирование",d:"Heuristic scanning is a type of malware detection technique which allows identifying potentially malicious software without having an exact match in signature database.",e:"Находит ПОДОЗРИТЕЛЬНЫЕ программы, даже если их нет в базе сигнатур.",k:["detection","technique","identifying","potentially","exact match","signature"]},
+{s:8,t:"Multi-factor authentication (MFA)",ru:"многофакторная аутентификация",d:"Multi-factor authentication (MFA) is a user verification technology that requires more than one type of user validation.",e:"Требует больше одного способа подтверждения (пароль + код из СМС и т. п.).",k:["user","verification","technology","requires","more","validation"]},
+{s:8,t:"password",ru:"пароль",d:"Password is secret data, typically a string of characters, usually used to confirm a user's identity.",e:"Секретная строка символов для подтверждения личности.",k:["secret","data","string","characters","confirm","identity"]},
+{s:8,t:"signature",ru:"сигнатура (вируса)",d:"Signature is a distinguishing feature that every computer virus contains.",e:"Отличительная черта, «отпечаток», который есть у каждого вируса.",k:["distinguishing","feature","every","virus","contains"]},
+{s:8,t:"symmetric encryption",ru:"симметричное шифрование",d:"Symmetric encryption is the process of using a single key to both encrypt and decrypt data.",e:"ОДИН ключ и шифрует, и расшифровывает. Пара к asymmetric (два ключа).",k:["process","single","key","encrypt","decrypt","data"]}
+];
+T.forEach((x,i)=>x.id=i);
+
+// ---------- helpers ----------
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\\/-]/g,"\\$&");
+// the term part at the start of each definition (everything before the first " is / are / means")
+function splitDef(d){const m=d.match(/^.*?(?=\s(?:is|are|means)\b)/);return m?[m[0],d.slice(m[0].length)]:["",d]}
+const kwRe=(k,flags)=>new RegExp("(^|[^A-Za-z0-9>])("+reEsc(k)+")(?![A-Za-z0-9])",flags||"i");
+
+// ---------- storage ----------
+const KEY="it-terms-v1";
+let box={};
+try{box=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){box={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(box))}catch(e){}}
+function getB(id){return box[id]===undefined?-1:box[id]} // -1 unseen, 0 hard, 1-2 learning, 3+ learned
+function mark(id,ok){const b=getB(id);box[id]=ok?Math.min(5,Math.max(0,b)+1):0;save();renderProgress()}
+
+// ---------- state ----------
+let active=new Set(SECTIONS.map((_,i)=>i));
+let mode="cards";
+const pool=()=>T.filter(x=>active.has(x.s));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function pickSmart(exclude){
+  const p=pool().filter(x=>x.id!==exclude);
+  const w=p.map(x=>{const b=getB(x.id);return b<0?4:b===0?6:b===1?4:b===2?3:b===3?1.2:0.6});
+  let r=Math.random()*w.reduce((a,b)=>a+b,0);
+  for(let i=0;i<p.length;i++){r-=w[i];if(r<=0)return p[i]}
+  return p[0];
+}
+function highlight(def,keys){
+  const [head,tail]=splitDef(def);
+  let h=esc(tail);
+  keys.slice().sort((a,b)=>b.length-a.length).forEach(k=>{h=h.replace(kwRe(k),'$1<span class="kw">$2</span>')});
+  return esc(head)+h;
+}
+const masked=(x,rep)=>{const [head,tail]=splitDef(x.d);return head?rep+tail:x.d};
+
+// ---------- UI shell ----------
+const MODES=[
+ ["cards","Карточки","термин → перевод и определение"],
+ ["choose","Узнай термин","определение → выбери термин"],
+ ["chooseDef","Узнай определение","термин → выбери определение"],
+ ["gaps","Пропуски","впиши ключевое слово"],
+ ["type","Напиши термин","по определению и переводу"],
+ ["exam","Пробный зачёт","4 термина, пишешь определения"],
+ ["list","Весь список","смотреть и повторять"]
+];
+// each topic is a metro line: its colour and the ink its number badge needs
+const LINES=[["var(--l1)",1],["var(--l2)",0],["var(--l3)",1],["var(--l4)",0],["var(--l5)",1],["var(--l6)",0],["var(--l7)",1],["var(--l8)",0],["var(--l9)",0]];
+const lineVars=s=>'--c:'+LINES[s][0]+';--ci:'+(LINES[s][1]?"var(--on-ink)":"var(--ink)");
+const badge=s=>'<b class="badge" aria-hidden="true">'+(s+1)+'</b>';
+const stationNo=x=>{const own=T.filter(y=>y.s===x.s);return own.indexOf(x)+1+" из "+own.length};
+const TERM_MODES=["cards","choose","chooseDef","gaps","type"];
+
+function renderChips(){
+  const all=active.size===SECTIONS.length;
+  document.getElementById("chips").innerHTML='<button class="allbtn" data-all="1" aria-pressed="'+all+'">Все темы</button>';
+  renderMap();
+}
+function toggleTopic(b){
+  if(b.dataset.all){active=new Set(SECTIONS.map((_,i)=>i))}
+  else{const i=+b.dataset.s;
+    if(active.size===SECTIONS.length){active=new Set([i])}
+    else if(active.has(i)){active.delete(i);if(!active.size)active=new Set(SECTIONS.map((_,i)=>i))}
+    else active.add(i)}
+  renderChips();renderProgress();start();
+}
+document.getElementById("chips").onclick=e=>{const b=e.target.closest("button");if(b)toggleTopic(b)};
+document.getElementById("lines").onclick=e=>{const b=e.target.closest(".line__tog");if(b)toggleTopic(b)};
+
+// the signature: every term a station, filled as it is learned; the current term wears the interchange ring
+function renderMap(){
+  const all=active.size===SECTIONS.length;
+  const curT=TERM_MODES.includes(mode)&&last>=0?T[last]:null;
+  const L=document.getElementById("lines");L.classList.toggle("has-now",!!curT);
+  L.innerHTML=SECTIONS.map((s,si)=>{
+    const own=T.filter(x=>x.s===si);
+    const on=active.has(si);
+    let learned=0;
+    const st=own.map(x=>{const b=getB(x.id);let c=b>=3?"l":b>=1?"m":b===0?"h":"";if(b>=3)learned++;
+      if(curT&&curT.id===x.id)c="cur";return '<i class="st '+c+'"></i>'}).join("");
+    const cls="line"+(on?"":" off")+(curT&&curT.s===si?" now":"");
+    return '<div class="'+cls+'" style="'+lineVars(si)+';--n:'+own.length+'">'+
+      '<button class="line__tog" data-s="'+si+'" aria-pressed="'+(on&&!all)+'" lang="en">'+badge(si)+'<span class="line__name">'+esc(s)+'</span></button>'+
+      '<div class="track" aria-hidden="true">'+st+'</div>'+
+      '<span class="line__ct">'+(on?'':'<span class="visually-hidden">тема выключена, </span>')+'<span class="visually-hidden">выучено </span>'+learned+'/'+own.length+'</span></div>';
+  }).join("");
+}
+function renderModes(){
+  const m=document.getElementById("modes");
+  m.innerHTML=MODES.map(([id,n,d])=>'<button class="mode '+(mode===id?"on":"")+'" data-m="'+id+'" title="'+d+'"'+(mode===id?' aria-current="true"':'')+'><b>'+n+'</b><small>'+d+'</small></button>').join("");
+  m.querySelectorAll(".mode").forEach(b=>b.onclick=()=>{mode=b.dataset.m;renderModes();start()});
+}
+function renderProgress(){
+  const p=pool();let L=0,M=0,H=0,U=0;
+  p.forEach(x=>{const b=getB(x.id);if(b>=3)L++;else if(b>=1)M++;else if(b===0)H++;else U++});
+  document.getElementById("pText").innerHTML="Выучено <b>"+L+"</b> из "+p.length;
+  const k={L,M,H,U};document.querySelectorAll("#pKey [data-k]").forEach(d=>{d.textContent=k[d.dataset.k]});
+  renderMap();
+}
+document.getElementById("resetBtn").onclick=()=>{if(confirmReset()){box={};save();renderProgress();start()}};
+let resetArmed=false;
+function confirmReset(){ // no browser dialogs: tap twice to confirm
+  const b=document.getElementById("resetBtn");
+  const disarm=()=>{resetArmed=false;b.textContent="сбросить прогресс";b.classList.remove("is-armed")};
+  if(resetArmed){disarm();return true}
+  resetArmed=true;b.textContent="нажми ещё раз, чтобы сбросить";b.classList.add("is-armed");
+  setTimeout(disarm,3000);return false;
+}
+const P=()=>document.getElementById("panel");
+let last=-1,streak=0,answered=0;
+function next(){const x=pickSmart(last);last=x.id;renderMap();return x}
+function miniLine(x){const own=T.filter(y=>y.s===x.s);return '<div class="mini" style="'+lineVars(x.s)+';--n:'+own.length+'" aria-hidden="true"><div class="track">'+own.map(y=>{const b=getB(y.id);const c=y.id===x.id?"cur":b>=3?"l":b>=1?"m":b===0?"h":"";return '<i class="st '+c+'"></i>'}).join("")+'</div></div>'}
+function metaLine(x){return metaRow(x)+miniLine(x)}
+function metaRow(x){return '<div class="meta"><span class="meta__topic" style="'+lineVars(x.s)+'">'+badge(x.s)+'<span lang="en">'+esc(SECTIONS[x.s])+'</span><span>станция '+stationNo(x)+'</span></span><span class="meta-stats"><span>серия: '+streak+'</span><span>ответов: '+answered+'</span></span></div>'}
+function result(ok,x){answered++;streak=ok?streak+1:0;mark(x.id,ok)}
+// after the panel re-renders, keep keyboard focus inside it
+function keep(sel){const el=P().querySelector(sel);if(el)el.focus({preventScroll:true})}
+function fbBlock(ok,verdict,x){
+  return '<div class="fb '+(ok?"ok":"bad")+'"><b class="fb__v">'+verdict+'</b><span class="fb__term" lang="en">'+esc(x.t)+'</span><span class="fb__ru">'+esc(x.ru)+'</span><span class="small">'+esc(x.e)+'</span></div>';
+}
+const nextRow='<div class="row"><button class="btn b-main" id="nx">Дальше</button></div>';
+
+// ---------- modes ----------
+function start(){P().style.cssText="";({cards,choose,chooseDef,gaps,type,exam,list})[mode]();if(!TERM_MODES.includes(mode))renderMap()}
+
+function cards(){
+  const x=next();
+  P().style.cssText=lineVars(x.s);
+  P().innerHTML=miniLine(x)+
+  '<div class="flip" id="fl"><div class="flip-in">'+
+   '<div class="face front">'+metaRow(x)+'<div class="term" lang="en">'+esc(x.t)+'</div><p class="hint">Вспомни перевод и определение по-английски, потом нажми на карточку</p></div>'+
+   '<div class="face back">'+metaRow(x)+'<div class="term-s" lang="en">'+esc(x.t)+'</div><dl class="sheet">'+
+    '<div><dt>Перевод</dt><dd class="ru">'+esc(x.ru)+'</dd></div>'+
+    '<div><dt>Определение</dt><dd class="def" lang="en">'+highlight(x.d,x.k)+'</dd></div>'+
+    '<div><dt>Подсказка</dt><dd class="expl">'+esc(x.e)+'</dd></div>'+
+   '</dl></div>'+
+  '</div></div>'+
+  '<div class="btns" id="cb"><button class="btn b-main" id="turn">Показать ответ</button></div>';
+  const fl=document.getElementById("fl");
+  const show=()=>{fl.classList.add("turned");document.getElementById("cb").innerHTML=
+    '<button class="btn b-bad" id="no">Ещё учу</button><button class="btn b-ok" id="yes">Знаю</button>';
+    const yes=document.getElementById("yes");
+    document.getElementById("no").onclick=()=>{result(false,x);cards();keep("#turn")};
+    yes.onclick=()=>{result(true,x);cards();keep("#turn")};
+    yes.focus({preventScroll:true})};
+  fl.onclick=()=>{if(!fl.classList.contains("turned"))show();else fl.classList.remove("turned")};
+  document.getElementById("turn").onclick=show;
+}
+
+function distractors(x,n){
+  const same=shuffle(pool().filter(y=>y.id!==x.id&&y.s===x.s));
+  const other=shuffle(T.filter(y=>y.id!==x.id&&y.s!==x.s));
+  return same.concat(other).slice(0,n);
+}
+function mcq(x,question,qClass,optText){
+  P().style.cssText=lineVars(x.s);
+  const opts=shuffle([x].concat(distractors(x,3)));
+  P().innerHTML=metaLine(x)+'<p class="q '+qClass+'" lang="en">'+question+'</p><div class="opts">'+
+   opts.map(o=>'<button class="opt" data-id="'+o.id+'" lang="en"><span>'+optText(o)+'</span></button>').join("")+'</div><div id="fb"></div>';
+  P().querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const ok=+b.dataset.id===x.id;
+    P().querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(+o.dataset.id===x.id)o.classList.add("ok")});
+    if(!ok)b.classList.add("bad");
+    result(ok,x);
+    document.getElementById("fb").innerHTML=fbBlock(ok,ok?"Верно!":"Не совсем.",x)+nextRow;
+    const nx=document.getElementById("nx");nx.onclick=()=>{start();keep(".opt")};nx.focus({preventScroll:true});
+  });
+}
+function choose(){const x=next();
+  mcq(x,esc(masked(x,"_____")),"",o=>'<b>'+esc(o.t)+'</b>')}
+function chooseDef(){const x=next();
+  mcq(x,esc(x.t),"term",o=>esc(masked(o,"…")))}
+
+function norm(s){return s.toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9'\- ]/g," ").replace(/\s+/g," ").trim()}
+function lev(a,b){const m=[];for(let i=0;i<=a.length;i++){m[i]=[i];for(let j=1;j<=b.length;j++)m[i][j]=i?Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1)):j}return m[a.length][b.length]}
+
+function gaps(){
+  const x=next();
+  P().style.cssText=lineVars(x.s);
+  const [head,tail]=splitDef(x.d);
+  const cands=x.k.filter(k=>k.length>3&&kwRe(k).test(tail));
+  const k=cands[Math.floor(Math.random()*cands.length)]||x.k[0];
+  const html=esc(head)+esc(tail).replace(kwRe(k),'$1<span class="gap">&nbsp;'+esc(k[0])+'…&nbsp;</span>');
+  P().innerHTML=metaLine(x)+'<p class="small">Термин: <b lang="en">'+esc(x.t)+'</b> ('+esc(x.ru)+')</p><p class="q" lang="en">'+html+'</p>'+
+   '<input type="text" id="inp" placeholder="пропущенное слово" aria-label="Пропущенное слово" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="row"><button class="btn b-main" id="chk">Проверить</button><button class="btn b-soft" id="skip">Не знаю</button></div><div id="fb"></div>';
+  const inp=document.getElementById("inp");inp.focus();
+  let done=false;
+  const check=giveUp=>{
+    if(done)return;done=true;
+    const a=norm(inp.value),t=norm(k);const ok=!giveUp&&(a===t||(t.length>5&&lev(a,t)<=1));
+    result(ok,x);
+    document.getElementById("fb").innerHTML='<div class="fb '+(ok?"ok":"bad")+'"><b class="fb__v">'+(ok?"Верно!":"Правильно: "+esc(k))+'</b><span class="def" lang="en">'+highlight(x.d,x.k)+'</span></div>'+nextRow;
+    document.getElementById("chk").disabled=true;document.getElementById("skip").disabled=true;
+    const nx=document.getElementById("nx");nx.onclick=()=>{start();keep("#inp")};nx.focus();
+  };
+  document.getElementById("chk").onclick=()=>check(false);
+  document.getElementById("skip").onclick=()=>check(true);
+  inp.onkeydown=e=>{if(e.key==="Enter")check(false)};
+}
+
+function type(){
+  const x=next();
+  P().style.cssText=lineVars(x.s);
+  P().innerHTML=metaLine(x)+'<p class="q" lang="en">'+esc(masked(x,"_____"))+'</p><p class="small">Подсказка по-русски: '+esc(x.ru)+'</p>'+
+   '<input type="text" id="inp" placeholder="термин по-английски" aria-label="Термин по-английски" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="row"><button class="btn b-main" id="chk">Проверить</button><button class="btn b-soft" id="skip">Не знаю</button></div><div id="fb"></div>';
+  const inp=document.getElementById("inp");inp.focus();
+  const abbr=(x.t.match(/\(([^)]*)\)/)||[])[1]||"";
+  const variants=[x.t,x.t.replace(/\s*\([^)]*\)/,""),abbr,x.t.replace(/\s*\([^)]*\)/,"")+(abbr?" "+abbr:"")]
+    .map(norm).filter(Boolean).flatMap(v=>[v,v.replace(/^the /,""),v.replace(/-/g," "),v.replace(/-/g,"")]);
+  let done=false;
+  const check=giveUp=>{
+    if(done)return;
+    const a=norm(inp.value).replace(/^the /,"");
+    if(!giveUp&&!a)return;
+    done=true;
+    const ok=!giveUp&&variants.some(v=>a===v||a.replace(/-/g," ")===v||(v.length>5&&lev(a,v)<=1));
+    result(ok,x);
+    document.getElementById("fb").innerHTML=fbBlock(ok,ok?"Верно!":"Правильно:",x)+nextRow;
+    document.getElementById("chk").disabled=true;document.getElementById("skip").disabled=true;
+    const nx=document.getElementById("nx");nx.onclick=()=>{start();keep("#inp")};nx.focus();
+  };
+  document.getElementById("chk").onclick=()=>check(false);
+  document.getElementById("skip").onclick=()=>check(true);
+  inp.onkeydown=e=>{if(e.key==="Enter")check(false)};
+}
+
+function exam(){
+  const set=shuffle(pool()).slice(0,4);
+  P().innerHTML='<div class="exam-head"><h2>Пробный зачёт</h2><p class="small">Дай определение каждому термину на английском, как на зачёте. Потом сравни с образцом.</p></div>'+
+   set.map((x,i)=>'<div class="exam-item" style="'+lineVars(x.s)+'"><label class="exam-term" for="a'+i+'">'+(i+1)+'. <span lang="en">'+esc(x.t)+'</span></label><textarea id="a'+i+'" lang="en" spellcheck="false" placeholder="'+esc(x.t.charAt(0).toUpperCase()+x.t.slice(1))+' is …"></textarea><div id="r'+i+'"></div></div>').join("")+
+   '<div class="row"><button class="btn b-main" id="fin">Проверить</button></div><div id="tot"></div>';
+  document.getElementById("fin").onclick=()=>{
+    let total=0;
+    set.forEach((x,i)=>{
+      const a=norm(document.getElementById("a"+i).value);
+      const words=a.split(" ");
+      const hit=x.k.filter(k=>{const kk=norm(k);if(a.includes(kk)&&kk.length>2)return true;
+        const stem=kk.slice(0,Math.max(4,kk.length-2));return words.some(w=>kk.length<=3?w===kk:w.startsWith(stem))});
+      const ratio=hit.length/x.k.length;
+      const pts=ratio>=0.6?1:ratio>=0.34?0.5:0;total+=pts;
+      mark(x.id,pts===1);
+      document.getElementById("r"+i).innerHTML='<div class="fb '+(pts===1?"ok":"bad")+'"><span class="fb__line"><b class="fb__v">'+(pts===1?"1 балл":pts?"≈ 0,5 балла: допиши ключевое":"0 баллов")+'</b><span class="small">ключевых слов: '+hit.length+'/'+x.k.length+'</span></span><span class="def" lang="en">'+highlight(x.d,x.k)+'</span><span class="small">'+esc(x.ru)+'</span></div>';
+    });
+    answered+=4;
+    document.getElementById("fin").disabled=true;
+    document.getElementById("tot").innerHTML='<div class="done"><p class="small">Предварительно</p><p class="score">'+String(total).replace(".",",")+' / 4</p><p class="small">Оценка автоматическая, по ключевым словам (они выделены цветом линии). Сверь свой ответ с образцом сам.</p><button class="btn b-main" id="again">Ещё вариант</button></div>';
+    document.getElementById("again").onclick=exam;
+  };
+}
+
+function list(){
+  P().innerHTML='<p class="small list-intro">Ключевые слова выделены цветом линии: именно их стоит упомянуть в ответе.</p>'+
+   SECTIONS.map((s,si)=>active.has(si)?'<section class="list-sec" style="'+lineVars(si)+'"><h3 lang="en">'+badge(si)+esc(s)+'</h3>'+
+    T.filter(x=>x.s===si).map(x=>{const b=getB(x.id);const lab=b>=3?"выучено":b>=1?"в процессе":b===0?"трудное":"";const cls=b>=3?"is-l":b===0?"is-h":"";
+     return '<div class="li"><div class="li__head"><span><b class="li__term" lang="en">'+esc(x.t)+'</b><span class="li__ru">'+esc(x.ru)+'</span></span>'+(lab?'<span class="box-badge '+cls+'">'+lab+'</span>':'')+'</div><p class="def" lang="en">'+highlight(x.d,x.k)+'</p><p class="small"><span class="expl-k">Подсказка:</span> '+esc(x.e)+'</p></div>'}).join("")+'</section>':"").join("");
+}
+
+renderChips();renderModes();renderProgress();start();
+</script>
+</body>
+</html>
